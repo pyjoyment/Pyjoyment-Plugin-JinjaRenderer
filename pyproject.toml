@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "Pyjoyment-Plugin-JinjaRenderer"
-version = "0.1.0.dev1"
+version = "0.1.0"
 description = "Jinja template renderer plugin for Pyjoyment."
 readme = "README.md"
 license = "Artistic-2.0"
