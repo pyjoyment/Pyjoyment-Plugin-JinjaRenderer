@@ -53,14 +53,18 @@ suite of Pyjoyment, unlike a reactor.
 
 ## Development
 
-The distribution depends on the release of Pyjoyment on PyPI, which `uv.lock`
-pins, and on Jinja2. A change of Pyjoyment that is not released yet would be
-its Git repository in `[tool.uv.sources]` of `pyproject.toml`, until its
-release, and not a path to the checkout next to this one: uv applies the
+The distribution depends on the release of Pyjoyment on PyPI. Its lowest
+version is the one that has what the plugin uses, and only `dependencies` of
+`pyproject.toml` names it. A pull request of Renovate that raises it is merged
+when the plugin needs the newer release, and closed otherwise: Lock file
+maintenance moves `uv.lock`, which CI tests with, to the newest release either
+way. It depends on Jinja2 too. A change of Pyjoyment that is not released yet
+would be its Git repository in `[tool.uv.sources]` of `pyproject.toml`, until
+its release, and not a path to the checkout next to this one: uv applies the
 sources of a dependency of Git, so whoever installs the plugin from Git would
-get a subdirectory of this repository that does not exist.
-The tests lay the checkout next to this one over it with `--with-editable`,
-so that they test what is there:
+get a subdirectory of this repository that does not exist. The tests lay the
+checkout next to this one over it with `--with-editable`, so that they test
+what is there:
 
 ```sh
 mise exec -- uv sync
